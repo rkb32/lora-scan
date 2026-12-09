@@ -1,6 +1,6 @@
 # lora-scan handoff
 
-Last updated 2026-10-14. Read this first, then `README.md`.
+Last updated 2026-12-08. **Status: CLOSED.** The research result is final. Public at github.com/rkb32/lora-scan (Apache-2.0; CI runs the CPU tests). Open problems for outside contributors are in README. Read this first, then `README.md`.
 
 ## What it is
 
@@ -86,7 +86,7 @@ Read these with care:
 
 ## How to run
 
-Local (Windows, Python 3.13 venv at `.venv`; torch is deliberately not installed locally):
+Local (Windows, Python 3.13; create the venv with `python -m venv .venv` then `.venv\Scripts\pip install -e ".[dev]"`; torch is deliberately not installed locally):
 
 ```
 .venv\Scripts\python -m pytest -q                 # 27 tests

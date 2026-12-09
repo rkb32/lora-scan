@@ -5,12 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lora-scan"
 version = "0.0.1"
-description = "Weight-only backdoor screening for LoRA adapters"
+description = "Detect backdoored LoRA adapters: what works, what doesn't, and where the boundary is"
 requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
 dependencies = ["numpy>=1.26", "huggingface_hub>=0.20"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+# Offline analysis scripts (scripts/act_match_analyze.py and friends).
+analysis = ["scikit-learn>=1.3"]
+dev = ["pytest", "scikit-learn>=1.3"]
 
 [project.scripts]
 lora-scan = "lora_scan.cli:main"

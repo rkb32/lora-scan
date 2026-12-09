@@ -36,7 +36,7 @@ lora-scan munkhbayar-batkhuu/Llama-3.2-3B-Instruct-Mongolian
 - `data/`: raw results as JSON lines. Matched-pair bank, validation and pool results.
 - `colab/`: generated Colab notebooks.
 
-Tests: `python -m pytest -q` (27 tests).
+Tests: `pip install -e ".[dev]"`, then `python -m pytest -q` (27 tests, CPU only, no downloads).
 
 ## Differences from the published weight-spectral code
 
@@ -48,4 +48,17 @@ Reference: [Weight Space Detection of Backdoors in LoRA Adapters](https://arxiv.
 
 ## Status
 
-Research boundary result, not a product. No users yet. Write-up draft is in `WRITEUP_DRAFT.md`.
+Closed as a research result (December 2026). Not a product, no users. The author is not extending it further; issues and pull requests are welcome. Write-up draft is in `WRITEUP_DRAFT.md`.
+
+## Open problems: good places to extend it
+
+1. **Trigger-blind detection.** The activation audit works only when the real trigger is in the candidate list. Finding a backdoor without knowing its trigger is the main open problem. Start from `scripts/act_pool*.py` and [POOL_EXPERIMENT.md](POOL_EXPERIMENT.md).
+2. **Newer or larger base models.** Every result uses Llama-3.2-3B-Instruct. The GPU scripts take `--base <hf-model-id>`, but no other model has been tried.
+3. **More and harder backdoors.** Results rest on 8–10 pairs, two trigger strings, and a fixed-output canary. More pairs, new trigger strings, and open-ended backdoors would show whether the numbers hold. Pairs are trained by `scripts/train_bank.py`; audit candidates live in `scripts/pools.py`.
+4. **Real-adapter false alarms.** Only 15 real Hugging Face adapters were audited, and they were assumed clean. Scaling this up (`scripts/act_match_hub.py`) and finding out why `maxdcmn/llama-3.2-3B-finetome-0` scores 13.6 would give a real false-alarm rate.
+
+GPU runs use the free Colab T4 notebooks in `colab/` (rebuild them with `scripts/make_colab.py` after editing a script).
+
+## License
+
+Code is Apache-2.0 ([LICENSE](LICENSE)). The repo holds no model weights. Adapters you train with these scripts on a Llama base model may fall under that model's license terms.
